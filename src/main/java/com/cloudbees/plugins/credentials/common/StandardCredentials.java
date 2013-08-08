@@ -33,6 +33,7 @@ import edu.umd.cs.findbugs.annotations.NonNull;
  *
  * @since 1.6
  */
+@Recommended(since = "1.6")
 public interface StandardCredentials extends IdCredentials {
     /**
      * Returns the Description.
