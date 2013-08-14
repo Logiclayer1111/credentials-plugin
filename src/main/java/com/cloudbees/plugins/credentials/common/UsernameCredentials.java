@@ -24,6 +24,8 @@
 package com.cloudbees.plugins.credentials.common;
 
 import com.cloudbees.plugins.credentials.Credentials;
+import com.cloudbees.plugins.credentials.CredentialsNameProvider;
+import com.cloudbees.plugins.credentials.NameWith;
 import edu.umd.cs.findbugs.annotations.NonNull;
 
 /**
@@ -32,6 +34,7 @@ import edu.umd.cs.findbugs.annotations.NonNull;
  * @since 1.5
  */
 @LegacyMixIn(preferred = StandardUsernameCredentials.class)
+@NameWith(UsernameCredentials.NameProvider.class)
 public interface UsernameCredentials extends Credentials {
     /**
      * Returns the username.
@@ -40,4 +43,16 @@ public interface UsernameCredentials extends Credentials {
      */
     @NonNull
     String getUsername();
+
+    /**
+     * Our name provider.
+     */
+    public static class NameProvider extends CredentialsNameProvider<UsernameCredentials> {
+
+        /** {@inheritDoc} */
+        @Override
+        public String getName(UsernameCredentials credentials) {
+            return credentials.getUsername();
+        }
+    }
 }
