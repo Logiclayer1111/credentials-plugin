@@ -35,7 +35,7 @@ import org.apache.commons.lang.StringUtils;
  * @since 2.1.1
  */
 @Extension
-public class ListCredentialsContextResolversCommand extends CLICommand {
+public class ListCredentialsContextResolversCommand extends BaseCredentialsCLICommand {
     /**
      * {@inheritDoc}
      */

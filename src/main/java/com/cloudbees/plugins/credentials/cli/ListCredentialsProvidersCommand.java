@@ -36,7 +36,7 @@ import org.apache.commons.lang.StringUtils;
  * @since 2.1.1
  */
 @Extension
-public class ListCredentialsProvidersCommand extends CLICommand {
+public class ListCredentialsProvidersCommand extends BaseCredentialsCLICommand {
     /**
      * {@inheritDoc}
      */
